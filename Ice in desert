@@ -1,0 +1,60 @@
+# Yakhchal · മരുഭൂമിയിലെ ഐസ്
+
+**ഫ്രിഡ്ജില്ലാതെ മരുഭൂമിയിൽ ഐസ് സൂക്ഷിച്ചാലോ?**
+
+Explore a traditional Iranian ice house in Malayalam. Switch between daylight and night, select the shade wall, dome or underground ice pit, and try the quiz.
+
+The original inline SVG is a schematic of a domed example. It combines a freezing pond and storage pit to explain the seasonal cycle. The light switch changes the illustration only. It does not simulate temperature or ice production.
+
+## Run locally
+
+Download or clone the repository and open `index.html` in a modern browser with JavaScript enabled. No build, network connection, API key or dependency installation is needed. The device should have a Malayalam font such as Nirmala UI or Noto Sans Malayalam. The source link needs internet access.
+
+For a local HTTP server, run this in the repository root with Python 3 installed:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://127.0.0.1:8000). Use `python3` or `py` if that is your Python launcher. Stop with Ctrl+C.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| index.html | Malayalam content, inline SVG and semantic controls |
+| style.css | Responsive layout, focus indicators and reduced motion |
+| app.js | Diagram selection, night view and quiz feedback |
+| README.md | Setup, checks and publishing |
+| LICENSE | MIT terms |
+| .gitignore | Local files excluded from Git |
+
+## Publish to GitHub
+
+Create an empty GitHub repository named `yakhchal`. Leave the optional starter files unchecked. In the folder containing this README, replace YOUR_USERNAME with your GitHub username and run:
+
+```sh
+git init -b main
+git add index.html style.css app.js README.md LICENSE .gitignore
+git commit -m "Add interactive Malayalam yakhchal explainer"
+git remote add origin https://github.com/YOUR_USERNAME/yakhchal.git
+git push -u origin main
+```
+
+To host the website as well, configure GitHub Pages to publish the root of the main branch. All site assets use relative paths.
+
+## Manual checks
+
+- Select each numbered marker and confirm its matching button and description change.
+- Press the arrow after item 3 and confirm the selection returns to item 1.
+- Toggle night and daylight twice. Check that the selected feature stays active.
+- Choose an incorrect answer, then the winter answer. Confirm the feedback changes.
+- Use Tab and Enter with the controls and check the layout at phone width.
+
+## Historical source
+
+Hemming Jørgensen, [YAḴČĀL, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/yakcal/). Ice-house construction varied by region. The text and diagram here are original educational interpretations.
+
+## License
+
+[MIT](LICENSE) © 2026 Yakhchal contributors.
