@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+:root { --paper:#f8f5ec; --ink:#123d3e; --rust:#a54025; --line:#c7cec2 }
+body { margin:0 auto; width:min(1120px,91%); background:var(--paper); color:var(--ink);
+  font:17px/1.8 "Noto Sans Malayalam","Nirmala UI",Arial,sans-serif }
+header,footer,article,#choices,#answers,.action { display:flex; align-items:center; gap:1rem }
+header,footer { justify-content:space-between; padding:22px 0; font-size:.85rem }
+header { border-bottom:1px solid var(--line) }
+strong { font:800 18px Arial; letter-spacing:.1em }
+strong span { color:#147179; font-size:26px; vertical-align:middle }
+a { color:inherit; text-underline-offset:5px }
+button,.action { cursor:pointer; font:inherit; color:inherit; background:transparent; border:1px solid var(--line);
+  border-radius:40px; padding:10px 20px; font-size:.94rem; font-weight:600; transition:background .18s,color .18s }
+:is(button,a):focus-visible { outline:4px solid #e89533; outline-offset:4px }
+.hero { display:grid; grid-template-columns:1fr 1.07fr; align-items:center; gap:5%; padding:50px 0 38px }
+h1 { font-size:clamp(2rem,3.5vw,3.1rem); line-height:1.43; margin:17px 0 22px; letter-spacing:-.035em }
+em { display:block; color:var(--rust); font-style:normal }
+p { margin:.5em 0; color:#3a5754 }
+small { font-size:14px; font-weight:700; color:var(--rust) }
+.action { margin-top:24px; width:fit-content; text-decoration:none; padding:9px 23px; gap:24px }
+.action span,#next { font:24px Arial }
+.action,button[aria-pressed=true],button:hover,.action:hover { background:var(--ink); color:white }
+.action:hover { background:var(--rust) }
+figure { position:relative; margin:0; isolation:isolate }
+svg { display:block; width:100%; border-radius:28px }
+#sky,.pins button { position:absolute; z-index:1; background:var(--paper); color:var(--ink); box-shadow:0 4px 10px #13232426; border:0 }
+#sky { right:4%; top:4%; font-size:.82rem; padding:8px 15px }
+.night { opacity:0 }
+.night,.land { transition:opacity .5s, filter .5s }
+.is-night .night { opacity:1 }
+.is-night .land { filter:brightness(.66) saturate(.7) }
+.pins button { transform:translate(-50%,-50%); width:44px; height:44px; padding:0; font:bold 18px Arial }
+.pins button:first-child { left:15%; top:48% }
+.pins button:nth-child(2) { left:67%; top:34% }
+.pins button:last-child { left:54%; top:71% }
+.pins button[aria-pressed=true],.pins button:hover { color:white; background:var(--rust); box-shadow:0 0 0 7px #ffffff70 }
+#explore { scroll-margin-top:20px }
+#choices,#answers { flex-wrap:wrap; gap:10px }
+article { background:#e2eee8; padding:32px; border-radius:22px; margin-top:20px; gap:32px }
+article small { white-space:nowrap; align-self:flex-start; padding-top:6px }
+h2 { font-size:clamp(1.18rem,2.2vw,1.55rem); line-height:1.6; margin:0 }
+#next { margin-left:auto; width:48px; height:48px; flex:none; padding:0; border-color:#759793 }
+#quiz { padding:55px 0 24px }
+#quiz h2 { margin:12px 0 22px }
+#result { min-height:2em; font-weight:bold; margin-top:20px }
+#answers .wrong { background:#f8d9c7; color:#722b12 }
+#answers .right { background:var(--ink); color:white }
+footer { border-top:1px solid var(--line); flex-wrap:wrap }
+@media(max-width:820px) {
+  .hero { display:flex; flex-direction:column; gap:25px; padding:26px 0 }
+  figure { width:min(100%,560px) }
+  .action { display:none }
+  body { font-size:16px }
+  h1 { font-size:clamp(1.75rem,6vw,2.35rem) }
+  button { padding:9px 12px; font-size:.83rem }
+  article { padding:20px; display:grid; grid-template-columns:1fr auto; gap:10px }
+  article div { grid-row:2; grid-column:1/-1 }
+  #next { grid-row:1; grid-column:2 }
+  #choices { gap:6px }
+  strong { font-size:14px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none !important } }
