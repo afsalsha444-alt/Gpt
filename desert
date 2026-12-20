@@ -1,0 +1,42 @@
+"use strict";
+
+const get = selector => document.querySelector(selector);
+const buttons = selector => Array.from(document.querySelectorAll(selector));
+const pins = buttons(".pins button");
+const choices = buttons("#choices button");
+const features = [
+  [get("#title").textContent, get("#detail").textContent],
+  ["ചൂട് അകത്തേക്ക് എത്തുന്നത് വൈകും",
+   "ചില യഖ്ചാലുകളിൽ കുഴിക്ക് മുകളിൽ കട്ടിയുള്ള മൺതാഴികക്കുടം പണിതിരുന്നു. ഇത് നേരിട്ടുള്ള വെയിൽ തടയുകയും പുറത്തുനിന്നുള്ള ചൂട് അകത്തേക്ക് എത്തുന്നത് വൈകിക്കുകയും ചെയ്തു."],
+  ["മണ്ണിനടിയിൽ ശൈത്യകാലത്തെ ഐസ്",
+   "ശേഖരിച്ച ഐസ് കട്ടകൾ ആഴമുള്ള കുഴിയിൽ അടുക്കിവെച്ചു. ചുറ്റുമുള്ള മണ്ണും മുകളിലെ ആവരണവും ഐസ് ഉരുകുന്നതിന്റെ വേഗം കുറച്ചു. അങ്ങനെ വേനലിലും ഐസ് ലഭിച്ചു."]
+];
+let current = 0;
+function showFeature(index) {
+  current = index;
+  for (const group of [pins, choices]) {
+    group.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  }
+  get("#count").textContent = "0" + (index + 1) + " / 03";
+  get("#title").textContent = features[index][0];
+  get("#detail").textContent = features[index][1];
+}
+for (const group of [pins, choices]) {
+  group.forEach((button, i) => button.addEventListener("click", () => showFeature(i)));
+}
+get("#next").addEventListener("click", () => showFeature((current + 1) % features.length));
+
+get("#sky").addEventListener("click", event => {
+  const night = get("figure").classList.toggle("is-night");
+  event.currentTarget.setAttribute("aria-pressed", String(night));
+  event.currentTarget.textContent = night ? "☀ പകൽ കാണാം" : "☾ രാത്രി കാണാം";
+});
+
+const answers = buttons("#answers button");
+answers.forEach((button, i) => button.addEventListener("click", () => {
+  answers.forEach(answer => answer.classList.remove("right", "wrong"));
+  button.classList.add(i === 1 ? "right" : "wrong");
+  get("#result").textContent = i === 1
+    ? "ശരിയാണ്! മഞ്ഞുകാലത്തെ ഐസ് വേനൽക്കാലത്തേക്ക് കരുതിവെച്ചു."
+    : "ഒന്നുകൂടി ശ്രമിക്കൂ. കുളത്തിലെ വെള്ളം ഉറയാൻ പറ്റിയ കാലം ഓർത്തുനോക്കൂ.";
+}));
